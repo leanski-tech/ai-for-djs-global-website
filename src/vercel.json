@@ -167,6 +167,22 @@
     {
       "source": "/agents/",
       "destination": "/agents/index.html"
+    },
+    {
+      "source": "/websites",
+      "destination": "/websites/index.html"
+    },
+    {
+      "source": "/websites/",
+      "destination": "/websites/index.html"
+    },
+    {
+      "source": "/thank-you-websites",
+      "destination": "/thank-you-websites/index.html"
+    },
+    {
+      "source": "/thank-you-websites/",
+      "destination": "/thank-you-websites/index.html"
     }
   ]
 }
