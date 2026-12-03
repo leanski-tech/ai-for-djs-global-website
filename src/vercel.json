@@ -4,6 +4,26 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/pricing.html",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/directory.html",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/directory/",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/directory",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
       "source": "/blog.html",
       "destination": "/blog/",
       "permanent": true
