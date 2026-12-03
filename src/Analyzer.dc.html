@@ -1,168 +1,115 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<script src="/access-gate.js?v=20261027"></script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="/">
-<script src="./support.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Track Analyzer | AI For DJs Global</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+
+  <meta name="description" content="Enter a track, BPM and key. Get harmonic mixing advice, transition ideas and next-track suggestions for your DJ set. Free from AI for DJs Global.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI For DJs Global">
+  <meta property="og:title" content="Free AI Track Analyzer for DJs | Harmonic Mixing and Next-Track Ideas">
+  <meta property="og:description" content="Enter a track, BPM and key. Get harmonic mixing advice, transition ideas and next-track suggestions for your DJ set. Free from AI for DJs Global.">
+  <meta property="og:url" content="https://www.aifordjsglobal.com/analyzer">
+  <meta property="og:image" content="https://www.aifordjsglobal.com/opengraph.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.aifordjsglobal.com/analyzer">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI for DJs Global", "item": "https://www.aifordjsglobal.com/"}, {"@type": "ListItem", "position": 2, "name": "Free AI Track Analyzer for DJs", "item": "https://www.aifordjsglobal.com/analyzer"}]}</script>
+  <link rel="icon" type="image/svg+xml" href="/assets/site-logo.svg">
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="_ds/nocturne-b2e0e341-ba86-427b-aed1-13b3aaf3363d/styles.css">
-<script src="_ds/nocturne-b2e0e341-ba86-427b-aed1-13b3aaf3363d/_ds_bundle.js"></script>
-<style>
-  :root { --gut: calc(var(--space-8) * 2); --sec: calc(var(--space-8) * 4); --stack: calc(var(--space-8) * 1.5); }
-  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); overflow-x: hidden; }
-  a { color: var(--color-accent-300); text-decoration: none; transition: color .25s ease; }
-  a:hover { color: var(--color-accent); }
-</style>
-</helmet>
-
-<div style="background: var(--color-bg); min-height: 100vh;">
-  <dc-import name="SiteNav" active="analyzer" hint-size="100%,58px"></dc-import>
-
-  <section style="padding: calc(var(--space-8) * 3.5) var(--gut) var(--stack); max-width: 1360px; margin: 0 auto;">
-    <div style="display: flex; align-items: center; gap: var(--space-4); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-neutral-400); margin-bottom: var(--stack);">
-      <span style="width: 34px; height: 1px; background: var(--color-accent);"></span>
-      Free · powered by Gemini
+  <header class="site-header is-scrolled" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img class="brand-logo" src="/assets/site-logo.svg" alt="AI For DJs Global logo" width="38" height="38">
+        <span class="brand-name">AI For DJs Global</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/#tools" class="is-current">Free tools</a>
+        <a href=\"blog.html\">Blog</a>
+        <a href="/playbook/">Playbook</a>
+        <a href="/accelerator/">Accelerator</a>
+        <a href="/lineage/">Lineage</a>
+        <a href="/#about">About</a>
+      </nav>
+      <a class="nav-action" href="/academy-waitlist.html">Join Academy waitlist</a>
     </div>
-    <h1 style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(38px, 5.6vw, 82px); line-height: 0.95; letter-spacing: -0.045em; margin: 0 0 var(--stack);">AI Track Analyzer</h1>
-    <p style="font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; color: var(--color-neutral-300); max-width: 56ch; margin: 0;">
-      Give it a track, artist, BPM and key. Get compatible Camelot keys, a BPM transition range, energy-arc advice, five mixing techniques and five next-track suggestions.
-    </p>
-  </section>
+  </header>
 
-  <section style="padding: 0 var(--gut) var(--sec); max-width: 1360px; margin: 0 auto;">
-    <div style="display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: var(--gut); align-items: start;">
-      <div style="border: 1px solid var(--color-neutral-800); border-radius: var(--radius-lg); padding: calc(var(--space-8) * 1.2); background: var(--color-surface); display: grid; gap: var(--space-6);">
-        <div class="field">
-          <label for="a-track">Track title</label>
-          <input class="input" id="a-track" data-f type="text" placeholder="Set It Off">
-        </div>
-        <div class="field">
-          <label for="a-artist">Artist</label>
-          <input class="input" id="a-artist" data-f type="text" placeholder="Strafe">
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);">
-          <div class="field">
-            <label for="a-bpm">BPM</label>
-            <input class="input" id="a-bpm" data-f type="text" placeholder="118">
-          </div>
-          <div class="field">
-            <label for="a-key">Key</label>
-            <input class="input" id="a-key" data-f type="text" placeholder="8A / A min">
-          </div>
-        </div>
-        <button class="btn btn-primary btn-block" data-run style="padding: 12px 20px; font-size: 14px;">Analyze the track</button>
-        <p style="font-size: 12px; line-height: 1.6; color: var(--color-neutral-500); margin: 0;">Free after email signup. Track details are sent for analysis.</p>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <a class="breadcrumb" href="/#tools">← All free tools</a>
+        <h1>AI Track Analyzer</h1>
+        <p>Give it a track, artist, BPM, and key. Get compatible Camelot keys, a BPM transition range, energy-arc advice, five mixing techniques, and five next-track directions.</p>
       </div>
+    </section>
 
-      <div style="border: 1px solid var(--color-neutral-800); border-radius: var(--radius-lg); min-height: 420px; padding: calc(var(--space-8) * 1.4); display: grid; align-content: start; gap: var(--stack);">
-        <div data-empty style="display: grid; gap: var(--space-6); place-items: start; color: var(--color-neutral-500);">
-          <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent);">Analysis</div>
-          <p style="margin: 0; font-size: 15px; line-height: 1.7; max-width: 52ch;">Fill in the track and hit analyze. You'll get five blocks back: harmonic matches, tempo range, where it sits in an arc, how to get in and out of it, and what to play next.</p>
-        </div>
-        <div data-result style="display: none; gap: var(--stack);">
-          <div>
-            <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-4);">Harmonic matches</div>
-            <div data-keys style="display: flex; flex-wrap: wrap; gap: var(--space-3);"></div>
+    <section class="section">
+      <div class="container workspace-grid">
+        <form class="panel" id="analyzer-form">
+          <div class="panel-header">
+            <h2>Track details</h2>
           </div>
-          <div>
-            <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-4);">Transition range</div>
-            <div data-bpm style="font-family: var(--font-heading); font-weight: 500; font-size: 26px; letter-spacing: -0.02em;"></div>
+          <div class="field-grid">
+            <div class="field is-full">
+              <label for="an-track">Track title</label>
+              <input id="an-track" type="text" required placeholder="e.g. Electric Relaxation">
+            </div>
+            <div class="field is-full">
+              <label for="an-artist">Artist</label>
+              <input id="an-artist" type="text" required placeholder="e.g. A Tribe Called Quest">
+            </div>
+            <div class="field">
+              <label for="an-bpm">BPM</label>
+              <input id="an-bpm" type="number" step="0.1" placeholder="e.g. 92">
+            </div>
+            <div class="field">
+              <label for="an-key">Camelot or musical key</label>
+              <input id="an-key" type="text" placeholder="e.g. 8A">
+            </div>
           </div>
-          <div>
-            <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-4);">Energy arc</div>
-            <p data-arc style="margin: 0; color: var(--color-neutral-300); font-size: 15px; line-height: 1.7; max-width: 60ch;"></p>
+          <button class="btn-primary" type="submit">Analyze the track</button>
+          <p class="muted-note">AI-generated harmonic and transition guidance. Use it as a starting point, not the final call.</p>
+        </form>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Analysis</h2>
+            <a class="btn-secondary" href="/playbook/">Read the Playbook chapter</a>
           </div>
-          <div>
-            <div style="font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-accent); margin-bottom: var(--space-4);">Five ways in and out</div>
-            <ol data-tech style="margin: 0; padding-left: 1.2em; color: var(--color-neutral-300); font-size: 15px; line-height: 1.9;"></ol>
+          <div id="analyzer-output">
+            <p>Fill in the track and hit Analyze. You will get five blocks back: harmonic matches, tempo range, where it sits in an arc, how to get in and out of it, and what to play next.</p>
           </div>
-          <p style="font-size: 12px; color: var(--color-neutral-500); margin: 0; padding-top: var(--space-6); border-top: 1px solid var(--color-neutral-800);">AI-generated — use it as a starting point, not the final call.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <section style="padding: 0 var(--gut) var(--sec); max-width: 1360px; margin: 0 auto;">
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--gut); align-items: center; border: 1px solid var(--color-neutral-800); border-radius: var(--radius-lg); padding: calc(var(--space-8) * 1.6); background: linear-gradient(120deg, var(--color-accent-900), transparent 70%);">
-      <div>
-        <h2 style="font-family: var(--font-heading); font-weight: 500; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.035em; margin: 0 0 var(--space-4);">Harmonic mixing, properly</h2>
-        <p style="color: var(--color-neutral-300); line-height: 1.65; margin: 0; max-width: 46ch; font-size: 15px;">The Playbook has a full chapter on keys, energy and crate work — this tool is the short version.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="/assets/site-logo.svg" alt="AI For DJs Global logo" width="32" height="32">
+        <span>AI For DJs Global · The Floorlords Crew est. 1981 · Honolulu</span>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
-        <a class="btn btn-primary" href="Playbook.dc.html" style="padding: 12px 20px; font-size: 14px;">Read the chapter</a>
-        <a class="btn btn-ghost" href="Tools.dc.html" style="font-size: 14px;">More tools →</a>
+            <div class="footer-links">
+        <a href="/websites/">Websites</a>
+        <a href="/blog/">Blog</a>
+        <a href="/workflow/">Workflow</a>
+        <a href="/schools/">Schools</a>
+        <a href="/equipment/">Equipment</a>
+        <a href="/get-app/">Get App</a>
+        <a href="/merch/">Merch</a>
+        <a href="/faq/">FAQ</a>
       </div>
     </div>
-  </section>
-
-  <dc-import name="SiteFooter" hint-size="100%,320px"></dc-import>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script>
-class Component extends DCLogic {
-  componentDidMount() { this.bind(); this._mo = new MutationObserver(() => this.bind()); this._mo.observe(document.body, { childList: true, subtree: true }); }
-  componentWillUnmount() { if (this._mo) this._mo.disconnect(); }
-  bind() {
-    const btn = document.querySelector("[data-run]");
-    if (!btn || btn.dataset.bound) return;
-    btn.dataset.bound = "1";
-    btn.addEventListener("click", () => this.run());
-  }
-  fallbackKeys(key) {
-    const camelot = (key || "").match(/^(\d{1,2})\s*([ABab])$/);
-    if (!camelot) return ["same key", "one step up the wheel", "one step down", "relative major / minor"];
-    const n = parseInt(camelot[1], 10), l = camelot[2].toUpperCase();
-    const up = (n % 12) + 1, down = ((n + 10) % 12) + 1;
-    return [n + l, up + l, down + l, n + (l === "A" ? "B" : "A")];
-  }
-  async run() {
-    const val = (id) => { const el = document.getElementById(id); return el && el.value.trim() ? el.value.trim() : ""; };
-    const track = val("a-track") || "Untitled", artist = val("a-artist") || "Unknown artist", key = val("a-key") || "8A", bpmRaw = parseFloat(val("a-bpm")) || 120;
-    const empty = document.querySelector("[data-empty]");
-    const res = document.querySelector("[data-result]");
-    if (empty) empty.style.display = "none";
-    if (res) res.style.display = "grid";
-    const keys = document.querySelector("[data-keys]"), bpm = document.querySelector("[data-bpm]"), arc = document.querySelector("[data-arc]"), tech = document.querySelector("[data-tech]");
-    if (bpm) bpm.textContent = "Analyzing…";
-    if (arc) arc.textContent = "";
-    if (keys) keys.innerHTML = "";
-    if (tech) tech.innerHTML = "";
-
-    let data = null;
-    if (window.claude && window.claude.complete) {
-      try {
-        const sys = "You are a harmonic-mixing analysis engine for DJs. Reply with ONLY valid JSON, no markdown fences, matching this shape: {\"camelotMatches\":[\"8A\",\"9A\",\"7A\",\"8B\"],\"bpmRange\":\"113 – 127 BPM · half-time 60 · double 240\",\"energyArc\":\"one or two sentences on where this sits in a set's energy arc\",\"techniques\":[\"five short, concrete mixing technique strings\"]}";
-        const user = "Track: " + track + " by " + artist + ". BPM: " + bpmRaw + ". Key: " + key + ". Give real Camelot wheel matches for this key, a sensible BPM transition range, energy-arc advice, and five specific mixing techniques for getting in and out of this track.";
-        const raw = await window.claude.complete({ system: sys, messages: [{ role: "user", content: user }], max_tokens: 500 });
-        data = JSON.parse(raw.replace(/^```json\s*|```$/g, "").trim());
-      } catch (e) { data = null; }
-    }
-    if (!data) {
-      const matches = this.fallbackKeys(key);
-      data = {
-        camelotMatches: matches,
-        bpmRange: Math.round(bpmRaw * 0.94) + " – " + Math.round(bpmRaw * 1.06) + " BPM  ·  half-time " + Math.round(bpmRaw / 2) + "  ·  double " + Math.round(bpmRaw * 2),
-        energyArc: "At " + Math.round(bpmRaw) + " BPM this track needs two records max at this energy before you move the tempo or key.",
-        techniques: [
-          "Bass swap on the phrase: kill lows on the outgoing record, bring the new one in on the 1.",
-          "Long blend across 16 bars into a compatible key — the lift does the work, no EQ tricks needed.",
-          "Drop-mix on a break: cut cold at the top of the drop for the loudest moment.",
-          "Loop the last 4 bars and layer an acapella over the incoming intro.",
-          "Half-time exit at " + Math.round(bpmRaw / 2) + " BPM to change the feel without changing energy."
-        ]
-      };
-    }
-    if (keys) data.camelotMatches.forEach((m) => { const s = document.createElement("span"); s.className = "tag tag-accent"; s.style.fontSize = "13px"; s.textContent = m; keys.appendChild(s); });
-    if (bpm) bpm.textContent = data.bpmRange;
-    if (arc) arc.textContent = data.energyArc;
-    if (tech) data.techniques.forEach((t) => { const li = document.createElement("li"); li.textContent = t; tech.appendChild(li); });
-  }
-}
-</script>
+  <div class="container" style="text-align:center;padding:0 0 1.25rem;font-size:.8rem;color:#A6ADC4">Website designed by Leanskee Ent LLC</div>
+  </footer>
+  <script src="/app.js"></script>
 </body>
 </html>
