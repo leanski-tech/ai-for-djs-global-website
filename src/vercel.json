@@ -4,6 +4,101 @@
   "outputDirectory": ".",
   "redirects": [
     {
+      "source": "/blog.html",
+      "destination": "/blog/",
+      "permanent": true
+    },
+    {
+      "source": "/playbook.html",
+      "destination": "/playbook/",
+      "permanent": true
+    },
+    {
+      "source": "/tools.html",
+      "destination": "/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/prompts.html",
+      "destination": "/prompts/",
+      "permanent": true
+    },
+    {
+      "source": "/workflow.html",
+      "destination": "/workflow/",
+      "permanent": true
+    },
+    {
+      "source": "/analyzer.html",
+      "destination": "/analyzer/",
+      "permanent": true
+    },
+    {
+      "source": "/chat.html",
+      "destination": "/chat/",
+      "permanent": true
+    },
+    {
+      "source": "/contract.html",
+      "destination": "/contract/",
+      "permanent": true
+    },
+    {
+      "source": "/event-brief.html",
+      "destination": "/event-brief/",
+      "permanent": true
+    },
+    {
+      "source": "/equipment.html",
+      "destination": "/equipment/",
+      "permanent": true
+    },
+    {
+      "source": "/lineage.html",
+      "destination": "/lineage/",
+      "permanent": true
+    },
+    {
+      "source": "/merch.html",
+      "destination": "/merch/",
+      "permanent": true
+    },
+    {
+      "source": "/schools.html",
+      "destination": "/schools/",
+      "permanent": true
+    },
+    {
+      "source": "/accelerator.html",
+      "destination": "/accelerator/",
+      "permanent": true
+    },
+    {
+      "source": "/get-app.html",
+      "destination": "/get-app/",
+      "permanent": true
+    },
+    {
+      "source": "/faq.html",
+      "destination": "/faq/",
+      "permanent": true
+    },
+    {
+      "source": "/agents.html",
+      "destination": "/agents/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug.html",
+      "destination": "/blog/:slug/",
+      "permanent": true
+    },
+    {
       "destination": "/?install=1",
       "permanent": false,
       "source": "/app"
