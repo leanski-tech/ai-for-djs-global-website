@@ -4,46 +4,6 @@
   "outputDirectory": ".",
   "redirects": [
     {
-      "source": "/%22blog.html",
-      "destination": "/blog/",
-      "permanent": false
-    },
-    {
-      "source": "/%22blog.html/%22",
-      "destination": "/blog/",
-      "permanent": false
-    },
-    {
-      "source": "/\"blog.html",
-      "destination": "/blog/",
-      "permanent": false
-    },
-    {
-      "source": "/\"blog.html/\"",
-      "destination": "/blog/",
-      "permanent": false
-    },
-    {
-      "source": "/pricing.html",
-      "destination": "/pricing/",
-      "permanent": true
-    },
-    {
-      "source": "/directory.html",
-      "destination": "/tools/",
-      "permanent": true
-    },
-    {
-      "source": "/directory/",
-      "destination": "/tools/",
-      "permanent": true
-    },
-    {
-      "source": "/directory",
-      "destination": "/tools/",
-      "permanent": true
-    },
-    {
       "source": "/blog.html",
       "destination": "/blog/",
       "permanent": true
@@ -172,6 +132,11 @@
       "destination": "/lineage",
       "permanent": true,
       "source": "/about/"
+    },
+    {
+      "source": "/seo-analyzer.html",
+      "destination": "/seo-analyzer/",
+      "permanent": true
     }
   ],
   "rewrites": [
