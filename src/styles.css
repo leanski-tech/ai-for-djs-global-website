@@ -15,7 +15,7 @@
   --spectrum: linear-gradient(135deg, var(--cyan) 0%, var(--violet) 52%, var(--magenta) 100%);
   --spectrum-soft: linear-gradient(135deg, rgba(0, 216, 255, 0.16) 0%, rgba(91, 108, 255, 0.14) 52%, rgba(234, 29, 141, 0.18) 100%);
 
-  --font-display: "Syne", system-ui, -apple-system, sans-serif;
+  --font-display: "Baloo 2", "Syne", system-ui, -apple-system, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   /* Strict 3-size body scale below hero */
