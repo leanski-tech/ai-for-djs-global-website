@@ -273,7 +273,11 @@ p {
   line-height: 0.96;
   letter-spacing: -0.04em;
   max-width: 13ch;
-  color: var(--text);
+  background: linear-gradient(92deg, #00D8FF 0%, #5B6CFF 48%, #EA1D8D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
   margin-bottom: 22px;
 }
 
