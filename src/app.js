@@ -282,3 +282,15 @@
     });
   }
 })();
+
+// Floating AI Chat button: visible on every page except the chat page itself
+(function () {
+  var path = window.location.pathname.replace(/\/$/, '') || '/';
+  if (path === '/chat') return;
+  var fab = document.createElement('a');
+  fab.href = '/chat/';
+  fab.setAttribute('aria-label', 'Open AI Chat for DJs');
+  fab.style.cssText = 'position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;gap:8px;background:#00D8FF;color:#05060A;font-weight:700;font-size:15px;line-height:1;padding:13px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45);font-family:inherit;';
+  fab.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Chat</span>';
+  document.body.appendChild(fab);
+})();
