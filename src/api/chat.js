@@ -43,6 +43,7 @@ module.exports = async function handler(req, res) {
   try {
     const gatewayResponse = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
       method: "POST",
+      signal: AbortSignal.timeout(20000),
       headers: {
         Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",

@@ -159,7 +159,7 @@
           return res.json();
         })
         .then(function (data) {
-          var reply = data.reply || data.response || data.text || localReply(q);
+          var reply = data.reply || data.answer || data.response || data.text || localReply(q);
           history.push({ role: "assistant", content: reply });
           appendMsg("ai", reply);
         })
