@@ -577,7 +577,8 @@ p {
 }
 
 .playbook-heading,
-.accelerator-heading {
+.accelerator-heading,
+.merch-heading {
   display: flex;
   align-items: baseline;
   gap: 14px;
@@ -585,12 +586,14 @@ p {
 }
 
 .playbook-heading h2,
-.accelerator-copy .accelerator-heading h2 {
+.accelerator-copy .accelerator-heading h2,
+.merch-heading h2 {
   margin-bottom: 0;
 }
 
 .playbook-number,
-.accelerator-number {
+.accelerator-number,
+.merch-number {
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.2em;
