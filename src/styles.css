@@ -289,6 +289,29 @@ p {
   margin-bottom: 30px;
 }
 
+/* Homepage hero: Lino's Dec 6 copy */
+.hero-kicker {
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--cyan);
+  margin-bottom: 16px;
+}
+
+.hero-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.hero-byline {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
 /* Ticker */
 .ticker {
   border-top: 1px solid var(--border);
@@ -543,6 +566,44 @@ p {
   color: var(--text);
   font-weight: 600;
   margin-bottom: 12px;
+}
+
+/* Homepage playbook: Lino's Dec 6 copy */
+.section-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.playbook-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.playbook-heading h2 {
+  margin-bottom: 0;
+}
+
+.playbook-number {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cyan);
+}
+
+.playbook-specs {
+  font-size: var(--text-sm);
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.playbook-price {
+  color: var(--text);
+  margin-bottom: 28px;
 }
 
 .spec-row {
