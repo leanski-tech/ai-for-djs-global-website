@@ -576,32 +576,48 @@ p {
   align-items: center;
 }
 
-.playbook-heading {
+.playbook-heading,
+.accelerator-heading {
   display: flex;
   align-items: baseline;
   gap: 14px;
   margin-bottom: 14px;
 }
 
-.playbook-heading h2 {
+.playbook-heading h2,
+.accelerator-copy .accelerator-heading h2 {
   margin-bottom: 0;
 }
 
-.playbook-number {
+.playbook-number,
+.accelerator-number {
   font-size: var(--text-sm);
   font-weight: 700;
   letter-spacing: 0.2em;
   color: var(--cyan);
 }
 
-.playbook-specs {
+.playbook-specs,
+.accelerator-specs {
   font-size: var(--text-sm);
   letter-spacing: 0.06em;
   color: var(--text-muted);
+}
+
+.playbook-specs {
+  margin-bottom: 6px;
+}
+
+.accelerator-copy .accelerator-specs {
   margin-bottom: 6px;
 }
 
 .playbook-price {
+  color: var(--text);
+  margin-bottom: 28px;
+}
+
+.accelerator-copy .accelerator-price {
   color: var(--text);
   margin-bottom: 28px;
 }
