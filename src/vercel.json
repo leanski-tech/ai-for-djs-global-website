@@ -301,6 +301,14 @@
       "destination": "/thank-you-accelerator/index.html"
     },
     {
+      "source": "/thank-you-app",
+      "destination": "/thank-you-app/index.html"
+    },
+    {
+      "source": "/thank-you-app/",
+      "destination": "/thank-you-app/index.html"
+    },
+    {
       "source": "/agents",
       "destination": "/agents/index.html"
     },
