@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahalo. You are in. - AI For DJs Global</title>
+<meta name="description" content="Thank you for your purchase from AI For DJs Global. Here is what you bought and how it arrives.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05060A;
+    --surface:#0A0C13;
+    --border:rgba(255,255,255,.12);
+    --text:#F4F6FA;
+    --muted:#A7B0C0;
+    --cyan:#00D8FF;
+    --magenta:#EA1D8D;
+    --text-heading:2.25rem;
+    --text-body:1.125rem;
+    --text-sm:.9375rem;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    font-size:var(--text-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--cyan)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-top:20px;padding-bottom:20px;
+  }
+  .wordmark{
+    font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:1.625rem;letter-spacing:-.01em;color:var(--text);
+    text-decoration:none;white-space:nowrap;
+  }
+  .wordmark span{
+    background:linear-gradient(92deg,var(--cyan),var(--magenta));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .btn{
+    display:inline-block;font-weight:700;font-size:var(--text-body);
+    text-decoration:none;border-radius:999px;padding:15px 32px;
+    transition:transform .18s var(--ease),background-color .18s var(--ease);
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-outline{
+    border:2px solid var(--cyan);color:var(--cyan);background:transparent;
+    padding:13px 30px;
+  }
+  .btn-outline:hover{background:rgba(0,216,255,.1);transform:translateY(-2px)}
+  .btn-sm{padding:11px 24px;font-size:var(--text-sm)}
+
+  .final-note{font-size:var(--text-sm);color:var(--muted);font-weight:600}
+
+  h1{
+    font-family:"Baloo 2",sans-serif;font-weight:800;
+    font-size:clamp(2.75rem,8vw,5rem);line-height:1.0;letter-spacing:-.02em;
+    text-align:center;margin:16px auto 0;
+    background:linear-gradient(92deg,var(--cyan) 10%,var(--magenta) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  h2{
+    font-family:"Baloo 2",sans-serif;font-weight:700;
+    font-size:var(--text-heading);line-height:1.15;letter-spacing:-.01em;
+    margin-bottom:20px;
+  }
+  section{padding:48px 0}
+  p{max-width:65ch}
+  .muted{color:var(--muted)}
+  .small{font-size:var(--text-sm)}
+
+  .panel{
+    border:1px solid var(--border);border-radius:20px;background:var(--surface);
+    padding:28px;margin-top:28px;
+  }
+  .panel-brand{
+    font-family:"Baloo 2",sans-serif;font-weight:700;font-size:var(--text-sm);
+    color:var(--muted);margin-bottom:20px;
+  }
+  .panel-grid{display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start}
+  .panel-art img{border-radius:12px}
+  .line{margin-bottom:12px;max-width:58ch}
+  .line:last-child{margin-bottom:0}
+  .who{font-weight:700;margin-right:.45em}
+  .who-flexer{color:var(--cyan)}
+  .who-robo{color:var(--magenta)}
+
+  .box{
+    border:1px solid var(--border);border-radius:20px;background:var(--surface);
+    padding:32px;
+  }
+  .box ul{list-style:none}
+  .box li{padding:9px 0;border-bottom:1px solid var(--border)}
+  .box li:last-child{border-bottom:none}
+  .box p{margin-bottom:14px}
+  .box p:last-child{margin-bottom:0}
+  .buy-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px}
+  .product-img{
+    width:100%;max-width:260px;border-radius:12px;
+    display:block;margin-bottom:20px;
+  }
+
+  footer{
+    border-top:1px solid var(--border);padding:40px 0 56px;text-align:center;
+  }
+  footer .foot-brand{font-family:"Baloo 2",sans-serif;font-weight:700}
+  footer p{margin:6px auto 0;color:var(--muted)}
+
+  @media (prefers-reduced-motion: reduce){
+    .btn{transition:none}
+  }
+  @media (max-width:760px){
+    :root{--text-heading:1.75rem}
+    .panel-grid{grid-template-columns:1fr}
+    .panel-art{max-width:320px}
+    .wordmark{font-size:1.3rem}
+    .topbar .btn{padding:10px 18px}
+    section{padding:36px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap topbar">
+  <a class="wordmark" href="/funnel">AI For DJs <span>Global</span></a>
+  <a class="btn btn-outline btn-sm" href="https://www.aifordjsglobal.com/">aifordjsglobal.com</a>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Mahalo. You are in.</h1>
+
+    <!-- Cartoon panel at the top: Flexer and Robo holding the shirt. -->
+    <div class="panel">
+      <p class="panel-brand">AI For DJs Global</p>
+      <div class="panel-grid">
+        <div class="panel-art">
+          <img src="/funnel/images/thank-you.png.svg" alt="DJ Flexer and DJ Robo holding the official shirt" width="1200" height="1500">
+        </div>
+        <div>
+          <p class="line"><span class="who who-flexer">Flexer</span>That is the official shirt.</p>
+          <p class="line"><span class="who who-robo">Robo</span>The store link is below, if you want one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- What you bought. Only the line for the item bought is shown to each buyer. -->
+  <section class="wrap">
+    <h2>What you bought</h2>
+    <div class="box">
+      <ul>
+        <li>You bought The DJ's AI Playbook, $29.</li>
+        <li>You bought The DJ's AI Playbook and the AI For DJs Global App, $46 total.</li>
+        <li>You bought the 30-Day Accelerator, $150. The Playbook is included. If you are in the first 50, the app is included free too.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it arrives -->
+  <section class="wrap">
+    <h2>How it arrives</h2>
+    <div class="box">
+      <p>Your Playbook arrives by email as a download. Check the inbox for the email address you used at checkout.</p>
+      <p>Your app access, if you bought it or got it in the first 50, arrives by email.</p>
+      <p>Your Accelerator access, if you bought it, arrives by email with the welcome link.</p>
+      <p>If nothing arrives, check your spam folder first, then write to <a href="mailto:lino@infoleanskee.com">lino@infoleanskee.com</a></p>
+      <p class="final-note">All sales are final.</p>
+    </div>
+  </section>
+
+  <!-- Shirt store link: bonfire.com/store/ai-for-djs/ -->
+  <section class="wrap">
+    <h2>The official shirt</h2>
+    <div class="box">
+      <img class="product-img" src="/funnel/images/shirt-black.webp.svg" alt="Black AI For DJs Global t-shirt" width="440" height="440" loading="lazy">
+      <div class="buy-row" style="margin-top:0">
+        <a class="btn btn-outline" href="https://bonfire.com/store/ai-for-djs/">Get the shirt</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing lines -->
+  <div class="wrap" style="padding-bottom:64px">
+    <div class="panel">
+      <p class="panel-brand">AI For DJs Global</p>
+      <p class="line"><span class="who who-flexer">Flexer</span>Start with the first prompt. One job at a time.</p>
+      <p class="line"><span class="who who-robo">Robo</span>And keep the soul in it.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="foot-brand">AI For DJs Global. aifordjsglobal.com</p>
+    <p>Run the business. Keep the soul.</p>
+  </div>
+</footer>
+
+</body>
+</html>

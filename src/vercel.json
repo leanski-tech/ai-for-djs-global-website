@@ -331,6 +331,22 @@
     {
       "source": "/thank-you-websites/",
       "destination": "/thank-you-websites/index.html"
+    },
+    {
+      "source": "/funnel",
+      "destination": "/funnel/index.html"
+    },
+    {
+      "source": "/funnel/",
+      "destination": "/funnel/index.html"
+    },
+    {
+      "source": "/funnel/thank-you",
+      "destination": "/funnel/thank-you/index.html"
+    },
+    {
+      "source": "/funnel/thank-you/",
+      "destination": "/funnel/thank-you/index.html"
     }
   ]
 }
