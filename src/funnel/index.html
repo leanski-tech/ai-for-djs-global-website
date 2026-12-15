@@ -258,7 +258,7 @@
        then point to the free prompts button and the scroll down path into the offers. -->
   <div class="wrap hero">
     <div class="hero-art">
-      <video id="funnel-hero-video" poster="/funnel/images/hero.png.svg" controls playsinline preload="none" width="1080" height="1920" aria-label="DJ Flexer and DJ Robo animated cartoon: the paperwork problem and how AI helps with the work around the music"></video>
+      <video id="funnel-hero-video" poster="/funnel/images/hero.png.svg" controls playsinline preload="auto" width="1080" height="1920" aria-label="DJ Flexer and DJ Robo animated cartoon: the paperwork problem and how AI helps with the work around the music"></video>
       <script>
       (function(){var v=document.getElementById('funnel-hero-video');var started=false;
       function load(){if(started)return;started=true;
@@ -269,9 +269,10 @@
           var t=txts.join('');
           var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
           for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i);}
-          v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));v.play();
+          v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));v.load();
         }).catch(function(){started=false;});}
-      v.addEventListener('click',load);v.addEventListener('play',load);})();
+      load();
+      v.addEventListener('click',load);})();
       </script>
     </div>
     <p class="hero-line">Built by a working DJ, for working DJs</p>
