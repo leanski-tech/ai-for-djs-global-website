@@ -191,6 +191,7 @@
   .email-form{margin-top:28px;max-width:560px}
   .email-form label{font-weight:700;display:block;margin-bottom:12px}
   .form-row{display:flex;gap:12px;flex-wrap:wrap}
+  .form-row[hidden]{display:none}
   .form-row input{
     flex:1 1 260px;background:var(--bg);border:1px solid var(--border);border-radius:999px;
     padding:15px 24px;color:var(--text);font:inherit;font-size:var(--text-body);
@@ -199,6 +200,19 @@
   .form-row input:focus{outline:2px solid var(--cyan);outline-offset:2px}
   .form-note{margin-top:14px;color:var(--muted);font-size:var(--text-sm)}
   .form-status{margin-top:14px;font-weight:600;color:var(--cyan);min-height:1.6em}
+  .form-status.is-error{color:#ffb3c7}
+  .form-status.is-ok{color:var(--cyan)}
+  .email-form button:disabled{opacity:.65;cursor:wait}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .prompt-unlock{margin-top:8px}
+  .prompt-unlock:focus{outline:none}
+  .prompt-card{margin-top:22px;padding-top:18px;border-top:1px solid var(--border)}
+  .prompt-card h3{margin-bottom:8px}
+  .prompt-card pre{
+    white-space:pre-wrap;font-family:"Plus Jakarta Sans",system-ui,sans-serif;
+    font-size:var(--text-sm);line-height:1.55;background:var(--bg);
+    border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin:0 0 12px;max-width:68ch;
+  }
 
   /* FAQ */
   .faq-item{padding:22px 0;border-bottom:1px solid var(--border)}
@@ -317,28 +331,36 @@
           <p class="line"><span class="who who-flexer">Flexer</span>Five prompts. That is it?</p>
           <p class="line"><span class="who who-robo">Robo</span>Five prompts for five jobs that cost you time every week.</p>
           <p class="line"><span class="who who-robo">Robo</span>One, answer a booking inquiry.</p>
-          <p class="line"><span class="who who-robo">Robo</span>Two, write a rate reply.</p>
-          <p class="line"><span class="who who-robo">Robo</span>Three, draft a contract.</p>
-          <p class="line"><span class="who who-robo">Robo</span>Four, write a follow up.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Two, raise your rate without losing the client.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Three, turn a couple’s questionnaire into a run sheet.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Four, write your bio in three lengths.</p>
           <p class="line"><span class="who who-robo">Robo</span>Five, turn a gig into a post.</p>
           <p class="line"><span class="who who-flexer">Flexer</span>And they cost what?</p>
-          <p class="line"><span class="who who-robo">Robo</span>Nothing. Put your email in. They come to your inbox.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Nothing. Put your email in. Complete the spam check to get them by email and on this page.</p>
         </div>
       </div>
     </div>
 
-    <!-- EMAIL SERVICE NOT CONNECTED: this form is not wired to any email service yet.
-         Connect the email service and load the real 5 starter prompts into the welcome
-         email before this page goes live. A test signup must arrive before launch. -->
-    <form class="email-form" id="prompts-form" action="#" method="post" novalidate>
+    <form class="email-form" id="prompts-form" action="https://formsubmit.co/lino@infoleanskee.com" method="post">
+      <input type="hidden" name="_subject" value="Free prompts signup from the funnel page">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" id="prompt-email" value="Your five DJ prompts: https://www.aifordjsglobal.com/funnel?sent=1#free">
+      <input type="hidden" name="_next" value="https://www.aifordjsglobal.com/funnel?sent=1#free">
+      <input type="hidden" name="page" value="https://www.aifordjsglobal.com/funnel">
+      <input type="hidden" name="signed_up" id="signed-up" value="">
+      <div class="hp" aria-hidden="true">
+        <label for="company-website">Company website</label>
+        <input id="company-website" type="text" name="_honey" tabindex="-1" autocomplete="off">
+      </div>
       <label for="email">Send me the 5 starter prompts</label>
       <div class="form-row">
         <input type="email" id="email" name="email" placeholder="Email address" autocomplete="email" required>
         <button class="btn btn-primary" type="submit">Send Them to Me</button>
       </div>
-      <p class="form-note">Free. No card. The prompts arrive by email.</p>
-      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <p class="form-note">Free. No card. FormSubmit processes your email to deliver the prompts and notify AI for DJs Global.</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
     </form>
+    <div id="prompts-unlocked" class="prompt-unlock" hidden tabindex="-1"></div>
   </section>
 
   <!-- Section 3 - The story -->
@@ -611,19 +633,133 @@
 </footer>
 
 <script>
-  // The email form is not connected to an email service yet, so it never
-  // pretends a signup worked. It says so plainly until the service is wired in.
-  document.getElementById('prompts-form').addEventListener('submit', function (event) {
-    event.preventDefault();
-    var email = document.getElementById('email');
-    var status = document.getElementById('form-status');
-    if (!email.value || email.value.indexOf('@') === -1) {
-      status.textContent = 'Please enter your email address.';
+  // Keep these in sync with the public DJ prompt library (1, 3, 4, 5, 6).
+  var STARTER_PROMPTS = [
+    {
+        "title": "Answer a booking inquiry",
+        "text": "You are my booking assistant. Write a warm, professional reply to this event inquiry. Keep it under 150 words, confirm the date is open, restate the details back to them so nothing is misread, quote my [PACKAGE] rate as a starting point, and end with one clear next step. My name is [NAME], I DJ [GENRES] and I am based in [CITY]. Here is the inquiry: [PASTE INQUIRY]"
+    },
+    {
+        "title": "Raise your rate without losing the client",
+        "text": "I have DJed [CLIENT]'s event for [YEARS] years at [OLD RATE]. My new rate is [NEW RATE]. Write a short email that raises the rate, names two concrete things they get that they did not get the first year, holds the price without apologising, and keeps the relationship warm. No exclamation marks."
+    },
+    {
+        "title": "Turn a couple’s questionnaire into a run sheet",
+        "text": "Turn these client answers into a timed run-of-show for a wedding reception: arrival, dinner, first dance, parent dances, cake, open dancing, last song. For each block give the time, who is announced, the mic cues I need to say word for word, and the music mood. Flag anything contradictory or missing that I should confirm before the day. Answers: [PASTE]"
+    },
+    {
+        "title": "Write your bio in three lengths",
+        "text": "Write my DJ bio in three lengths: 25 words for a booking form, 75 words for a promoter, 200 words for a press kit. Facts: [NAME], [CITY], [YEARS] years, crew or residency [CREW], genres [GENRES], notable rooms or events [LIST], one thing that makes my sets different [DETAIL]. Plain, confident, no industry cliches, no words like \"sonic journey\"."
+    },
+    {
+        "title": "Turn a gig into a post",
+        "text": "From this one gig, give me a week of content: [WHAT HAPPENED]. Include one Reel hook under 8 words, three caption options in my voice (dry, no hype, no emoji unless I say so), a carousel outline of 5 slides, and one story poll question. Say which day each should go out and why."
+    }
+];
+  var message = document.getElementById("prompt-email");
+  message.value += "\n\n" + STARTER_PROMPTS.map(function (p, i) {
+    return (i + 1) + ". " + p.title + "\n" + p.text;
+  }).join("\n\n");
+
+  function showStarterPrompts(root) {
+    root.hidden = false;
+    root.innerHTML = "";
+    var intro = document.createElement("p");
+    intro.className = "form-note";
+    intro.textContent = "Copy a prompt into ChatGPT, Claude, or Gemini. Swap the words in brackets for your gig.";
+    root.appendChild(intro);
+    STARTER_PROMPTS.forEach(function (prompt, index) {
+      var card = document.createElement("div");
+      card.className = "prompt-card";
+      var heading = document.createElement("h3");
+      heading.textContent = (index + 1) + ". " + prompt.title;
+      var body = document.createElement("pre");
+      body.textContent = prompt.text;
+      var copy = document.createElement("button");
+      copy.type = "button";
+      copy.className = "btn btn-outline btn-sm";
+      copy.textContent = "Copy";
+      copy.addEventListener("click", function () {
+        function mark(label) {
+          copy.textContent = label;
+          setTimeout(function () { copy.textContent = "Copy"; }, 1600);
+        }
+        function fallbackCopy() {
+          var area = document.createElement("textarea");
+          area.value = prompt.text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (ignore) { ok = false; }
+          document.body.removeChild(area);
+          return ok;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(prompt.text).then(function () {
+            mark("Copied");
+          }, function () {
+            mark(fallbackCopy() ? "Copied" : "Could not copy");
+          });
+        } else {
+          mark(fallbackCopy() ? "Copied" : "Could not copy");
+        }
+      });
+      card.appendChild(heading);
+      card.appendChild(body);
+      card.appendChild(copy);
+      root.appendChild(card);
+    });
+  }
+
+  document.getElementById("prompts-form").addEventListener("submit", function (event) {
+    var form = event.currentTarget;
+    var email = document.getElementById("email");
+    var status = document.getElementById("form-status");
+    var honey = document.getElementById("company-website");
+    var unlocked = document.getElementById("prompts-unlocked");
+    var value = (email.value || "").trim();
+
+    function setStatus(message, kind) {
+      status.className = "form-status" + (kind ? " is-" + kind : "");
+      status.textContent = message;
+    }
+
+    if (!value) {
+      event.preventDefault();
+      setStatus("Please enter your email address.", "error");
       email.focus();
       return;
     }
-    status.textContent = 'One moment. This form opens as soon as the email service is connected.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+      event.preventDefault();
+      setStatus("That email does not look right. Please check it and try again.", "error");
+      email.focus();
+      return;
+    }
+    if (honey && honey.value) {
+      event.preventDefault();
+      setStatus("Your five prompts are below.", "ok");
+      showStarterPrompts(unlocked);
+      return;
+    }
+
+    document.getElementById("signed-up").value = new Date().toISOString();
+    // A normal POST and FormSubmit's default CAPTCHA are required for autoresponse.
+    setStatus("Complete the spam check to receive your prompts.", "ok");
   });
+
+  if (new URLSearchParams(window.location.search).get("sent") === "1") {
+    var sentStatus = document.getElementById("form-status");
+    var sentForm = document.getElementById("prompts-form");
+    sentStatus.className = "form-status is-ok";
+    sentStatus.textContent = "Your five prompts are below.";
+    showStarterPrompts(document.getElementById("prompts-unlocked"));
+    sentForm.hidden = true;
+    document.getElementById("prompts-unlocked").focus();
+  }
 
   // Brisk scroll reveals, turned off for reduced motion.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
