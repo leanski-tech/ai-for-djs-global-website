@@ -360,7 +360,6 @@
       <p class="form-note">Free. No card. The prompts show on this page as soon as this sends.</p>
       <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
     </form>
-    <iframe name="fs-frame" id="fs-frame" hidden title="Signup delivery"></iframe>
     <div id="prompts-unlocked" class="prompt-unlock" hidden tabindex="-1"></div>
   </section>
 
@@ -683,14 +682,31 @@
       copy.className = "btn btn-outline btn-sm";
       copy.textContent = "Copy";
       copy.addEventListener("click", function () {
-        function done() {
-          copy.textContent = "Copied";
+        function mark(label) {
+          copy.textContent = label;
           setTimeout(function () { copy.textContent = "Copy"; }, 1600);
         }
+        function fallbackCopy() {
+          var area = document.createElement("textarea");
+          area.value = prompt.text;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (ignore) { ok = false; }
+          document.body.removeChild(area);
+          return ok;
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(prompt.text).then(done, function () { done(); });
+          navigator.clipboard.writeText(prompt.text).then(function () {
+            mark("Copied");
+          }, function () {
+            mark(fallbackCopy() ? "Copied" : "Could not copy");
+          });
         } else {
-          done();
+          mark(fallbackCopy() ? "Copied" : "Could not copy");
         }
       });
       card.appendChild(heading);
@@ -732,12 +748,38 @@
       return;
     }
 
-    document.getElementById("signed-up").value = new Date().toISOString();
-    form.setAttribute("target", "fs-frame");
-    form.querySelector(".form-row").hidden = true;
-    setStatus("You're in. Your five prompts are below.", "ok");
-    showStarterPrompts(unlocked);
-    unlocked.focus();
+    event.preventDefault();
+    var button = form.querySelector("button[type=submit]");
+    button.disabled = true;
+    setStatus("Sending… this can take a minute.", "");
+    var controller = new AbortController();
+    var timer = window.setTimeout(function () { controller.abort(); }, 90000);
+    fetch("https://formsubmit.co/ajax/lino@infoleanskee.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        email: value,
+        page: "https://www.aifordjsglobal.com/funnel",
+        signed_up: new Date().toISOString(),
+        _subject: "Free prompts signup from the funnel page",
+        _template: "table",
+        _captcha: "false"
+      }),
+      signal: controller.signal
+    }).then(function (response) {
+      return response.json().then(function (data) {
+        if (!response.ok || String(data.success) !== "true") throw new Error("fail");
+        window.clearTimeout(timer);
+        setStatus("You're in. Your five prompts are below.", "ok");
+        showStarterPrompts(unlocked);
+        form.querySelector(".form-row").hidden = true;
+        unlocked.focus();
+      });
+    }).catch(function () {
+      window.clearTimeout(timer);
+      setStatus("That did not send. Please try again in a moment.", "error");
+      button.disabled = false;
+    });
   });
 
   if (new URLSearchParams(window.location.search).get("sent") === "1") {
