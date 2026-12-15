@@ -331,21 +331,21 @@
           <p class="line"><span class="who who-flexer">Flexer</span>Five prompts. That is it?</p>
           <p class="line"><span class="who who-robo">Robo</span>Five prompts for five jobs that cost you time every week.</p>
           <p class="line"><span class="who who-robo">Robo</span>One, answer a booking inquiry.</p>
-          <p class="line"><span class="who who-robo">Robo</span>Two, write a rate reply.</p>
-          <p class="line"><span class="who who-robo">Robo</span>Three, draft a contract.</p>
-          <p class="line"><span class="who who-robo">Robo</span>Four, write a follow up.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Two, raise your rate without losing the client.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Three, turn a couple’s questionnaire into a run sheet.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Four, write your bio in three lengths.</p>
           <p class="line"><span class="who who-robo">Robo</span>Five, turn a gig into a post.</p>
           <p class="line"><span class="who who-flexer">Flexer</span>And they cost what?</p>
-          <p class="line"><span class="who who-robo">Robo</span>Nothing. Put your email in. They show up under the form.</p>
+          <p class="line"><span class="who who-robo">Robo</span>Nothing. Put your email in. Complete the spam check to get them by email and on this page.</p>
         </div>
       </div>
     </div>
 
-    <form class="email-form" id="prompts-form" action="https://formsubmit.co/lino@infoleanskee.com" method="post" novalidate>
+    <form class="email-form" id="prompts-form" action="https://formsubmit.co/lino@infoleanskee.com" method="post">
       <input type="hidden" name="_subject" value="Free prompts signup from the funnel page">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://www.aifordjsglobal.com/funnel/?sent=1">
+      <input type="hidden" name="_autoresponse" id="prompt-email" value="Your five DJ prompts: https://www.aifordjsglobal.com/funnel?sent=1#free">
+      <input type="hidden" name="_next" value="https://www.aifordjsglobal.com/funnel?sent=1#free">
       <input type="hidden" name="page" value="https://www.aifordjsglobal.com/funnel">
       <input type="hidden" name="signed_up" id="signed-up" value="">
       <div class="hp" aria-hidden="true">
@@ -357,7 +357,7 @@
         <input type="email" id="email" name="email" placeholder="Email address" autocomplete="email" required>
         <button class="btn btn-primary" type="submit">Send Them to Me</button>
       </div>
-      <p class="form-note">Free. No card. The prompts show on this page as soon as this sends.</p>
+      <p class="form-note">Free. No card. FormSubmit processes your email to deliver the prompts and notify AI for DJs Global.</p>
       <p class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1"></p>
     </form>
     <div id="prompts-unlocked" class="prompt-unlock" hidden tabindex="-1"></div>
@@ -633,35 +633,33 @@
 </footer>
 
 <script>
-  // The five prompts below are copied from pages already on this site.
-  // There is no separate "5 starter prompts" file in the repo.
-  // 1 src/prompts/index.html — Reply to an inquiry in two minutes
-  // 2 src/blog/chatgpt-booking-workflow/index.html — Step 2, the package proposal
-  // 3 src/workflow/index.html — Contract drafting
-  // 4 src/workflow/index.html — 3-touch follow-up sequence
-  // 5 src/prompts/index.html — One gig, a week of posts
+  // Keep these in sync with the public DJ prompt library (1, 3, 4, 5, 6).
   var STARTER_PROMPTS = [
     {
-      title: "Answer a booking inquiry",
-      text: "You are my booking assistant. Write a warm, professional reply to this event inquiry. Keep it under 150 words, confirm the date is open, restate the details back to them so nothing is misread, quote my [PACKAGE] rate as a starting point, and end with one clear next step. My name is [NAME], I DJ [GENRES] and I am based in [CITY]. Here is the inquiry: [PASTE INQUIRY]"
+        "title": "Answer a booking inquiry",
+        "text": "You are my booking assistant. Write a warm, professional reply to this event inquiry. Keep it under 150 words, confirm the date is open, restate the details back to them so nothing is misread, quote my [PACKAGE] rate as a starting point, and end with one clear next step. My name is [NAME], I DJ [GENRES] and I am based in [CITY]. Here is the inquiry: [PASTE INQUIRY]"
     },
     {
-      title: "Write a rate reply",
-      text: "Based on this event, write me a professional package proposal that outlines what's included for $1,200, mentions my DJ experience, and ends with a clear call to action to sign the contract."
+        "title": "Raise your rate without losing the client",
+        "text": "I have DJed [CLIENT]'s event for [YEARS] years at [OLD RATE]. My new rate is [NEW RATE]. Write a short email that raises the rate, names two concrete things they get that they did not get the first year, holds the price without apologising, and keeps the relationship warm. No exclamation marks."
     },
     {
-      title: "Draft a contract",
-      text: "Not legal advice — have a lawyer review before use. Draft a [CONTRACT_TYPE: standard event / ongoing residency / wedding addendum] agreement for [DJ_NAME] and [CLIENT_NAME], covering fee [PRICE_RANGE], payment schedule, cancellation terms, equipment responsibilities, overtime rate, and liability. For a residency, add a term length and renewal/exit clause. For a wedding addendum, add MC duties, timeline sign-off deadline, and a special-song list clause."
+        "title": "Turn a couple’s questionnaire into a run sheet",
+        "text": "Turn these client answers into a timed run-of-show for a wedding reception: arrival, dinner, first dance, parent dances, cake, open dancing, last song. For each block give the time, who is announced, the mic cues I need to say word for word, and the music mood. Flag anything contradictory or missing that I should confirm before the day. Answers: [PASTE]"
     },
     {
-      title: "Write a follow up",
-      text: "Write three short follow-up emails to send after an unanswered booking inquiry to [VENUE_NAME] / [CLIENT_NAME]: Day 3 — light nudge, one new detail added. Day 10 — a specific reason to reply now (limited date availability). Day 21 — a polite close-out that leaves the door open. Each under 60 words, no guilt-tripping, no \"just following up\" as an opener."
+        "title": "Write your bio in three lengths",
+        "text": "Write my DJ bio in three lengths: 25 words for a booking form, 75 words for a promoter, 200 words for a press kit. Facts: [NAME], [CITY], [YEARS] years, crew or residency [CREW], genres [GENRES], notable rooms or events [LIST], one thing that makes my sets different [DETAIL]. Plain, confident, no industry cliches, no words like \"sonic journey\"."
     },
     {
-      title: "Turn a gig into a post",
-      text: "From this one gig, give me a week of content: [WHAT HAPPENED]. Include one Reel hook under 8 words, three caption options in my voice (dry, no hype, no emoji unless I say so), a carousel outline of 5 slides, and one story poll question. Say which day each should go out and why."
+        "title": "Turn a gig into a post",
+        "text": "From this one gig, give me a week of content: [WHAT HAPPENED]. Include one Reel hook under 8 words, three caption options in my voice (dry, no hype, no emoji unless I say so), a carousel outline of 5 slides, and one story poll question. Say which day each should go out and why."
     }
-  ];
+];
+  var message = document.getElementById("prompt-email");
+  message.value += "\n\n" + STARTER_PROMPTS.map(function (p, i) {
+    return (i + 1) + ". " + p.title + "\n" + p.text;
+  }).join("\n\n");
 
   function showStarterPrompts(root) {
     root.hidden = false;
@@ -743,52 +741,24 @@
     }
     if (honey && honey.value) {
       event.preventDefault();
-      setStatus("You're in. Your five prompts are below.", "ok");
+      setStatus("Your five prompts are below.", "ok");
       showStarterPrompts(unlocked);
       return;
     }
 
-    event.preventDefault();
-    var button = form.querySelector("button[type=submit]");
-    button.disabled = true;
-    setStatus("Sending… this can take a minute.", "");
-    var controller = new AbortController();
-    var timer = window.setTimeout(function () { controller.abort(); }, 90000);
-    fetch("https://formsubmit.co/ajax/lino@infoleanskee.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        email: value,
-        page: "https://www.aifordjsglobal.com/funnel",
-        signed_up: new Date().toISOString(),
-        _subject: "Free prompts signup from the funnel page",
-        _template: "table",
-        _captcha: "false"
-      }),
-      signal: controller.signal
-    }).then(function (response) {
-      return response.json().then(function (data) {
-        if (!response.ok || String(data.success) !== "true") throw new Error("fail");
-        window.clearTimeout(timer);
-        setStatus("You're in. Your five prompts are below.", "ok");
-        showStarterPrompts(unlocked);
-        form.querySelector(".form-row").hidden = true;
-        unlocked.focus();
-      });
-    }).catch(function () {
-      window.clearTimeout(timer);
-      setStatus("That did not send. Please try again in a moment.", "error");
-      button.disabled = false;
-    });
+    document.getElementById("signed-up").value = new Date().toISOString();
+    // A normal POST and FormSubmit's default CAPTCHA are required for autoresponse.
+    setStatus("Complete the spam check to receive your prompts.", "ok");
   });
 
   if (new URLSearchParams(window.location.search).get("sent") === "1") {
     var sentStatus = document.getElementById("form-status");
     var sentForm = document.getElementById("prompts-form");
     sentStatus.className = "form-status is-ok";
-    sentStatus.textContent = "You're in. Your five prompts are below.";
+    sentStatus.textContent = "Your five prompts are below.";
     showStarterPrompts(document.getElementById("prompts-unlocked"));
-    sentForm.querySelector(".form-row").hidden = true;
+    sentForm.hidden = true;
+    document.getElementById("prompts-unlocked").focus();
   }
 
   // Brisk scroll reveals, turned off for reduced motion.
