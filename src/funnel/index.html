@@ -50,6 +50,8 @@
     background:linear-gradient(92deg,var(--cyan),var(--magenta));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
+  .brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-logo{width:44px;height:44px;display:block}
 
   /* Buttons */
   .btn{
@@ -235,8 +237,11 @@
     .panel-art{max-width:320px}
     .photo-row{grid-template-columns:1fr}
     .photo-slot{min-height:150px}
-    .wordmark{font-size:1.3rem}
-    .topbar .btn{padding:10px 18px}
+    .wordmark{font-size:1rem}
+    .brand{gap:8px;min-width:0}
+    .brand-logo{width:28px;height:28px}
+    .topbar{gap:10px;flex-wrap:wrap;row-gap:10px}
+    .topbar .btn{padding:8px 10px;font-size:.8rem;white-space:nowrap}
     section{padding:48px 0}
   }
 </style>
@@ -244,7 +249,7 @@
 <body>
 
 <header class="wrap topbar">
-  <a class="wordmark" href="/funnel">AI For DJs <span>Global</span></a>
+  <a class="brand" href="/funnel"><img class="brand-logo" src="/assets/site-logo.svg" alt="" width="44" height="44"><span class="wordmark">AI For DJs <span>Global</span></span></a>
   <a class="btn btn-outline btn-sm" href="#free">Get the Free Prompts</a>
 </header>
 
@@ -253,7 +258,21 @@
        then point to the free prompts button and the scroll down path into the offers. -->
   <div class="wrap hero">
     <div class="hero-art">
-      <video src="/funnel/funnel-hero-video.mp4" poster="/funnel/images/hero.png.svg" controls playsinline preload="metadata" width="1080" height="1920" aria-label="DJ Flexer and DJ Robo animated cartoon: the paperwork problem and how AI helps with the work around the music"></video>
+      <video id="funnel-hero-video" poster="/funnel/images/hero.png.svg" controls playsinline preload="none" width="1080" height="1920" aria-label="DJ Flexer and DJ Robo animated cartoon: the paperwork problem and how AI helps with the work around the music"></video>
+      <script>
+      (function(){var v=document.getElementById('funnel-hero-video');var started=false;
+      function load(){if(started)return;started=true;
+        var parts=['/funnel/funnel-hero-video.b64.part1.txt','/funnel/funnel-hero-video.b64.part2.txt','/funnel/funnel-hero-video.b64.part3.txt','/funnel/funnel-hero-video.b64.part4.txt','/funnel/funnel-hero-video.b64.part5.txt','/funnel/funnel-hero-video.b64.part6.txt'];
+        var chain=Promise.resolve('');var txts=[];
+        parts.forEach(function(p,i){chain=chain.then(function(){return fetch(p).then(function(r){return r.text();}).then(function(t){txts[i]=t;});});});
+        chain.then(function(){
+          var t=txts.join('');
+          var bin=atob(t.replace(/\s/g,''));var bytes=new Uint8Array(bin.length);
+          for(var i=0;i<bin.length;i++){bytes[i]=bin.charCodeAt(i);}
+          v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));v.play();
+        }).catch(function(){started=false;});}
+      v.addEventListener('click',load);v.addEventListener('play',load);})();
+      </script>
     </div>
     <p class="hero-line">Built by a working DJ, for working DJs</p>
     <h1>Run the business. Keep the soul.</h1>
